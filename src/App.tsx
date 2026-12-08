@@ -36,6 +36,7 @@ import { Sources, Model } from './ui/Info'
 import { Planner, Progress, Reviews } from './ui/Planner'
 import { Assessments, QuizPage } from './ui/Assess'
 import { Board } from './board/Board'
+import { PlanCatalog, PlanPage } from './plans/PlansPage'
 import { CadEditor } from './lab/CadEditor'
 import { useRecord } from './ui/hooks'
 import { failure } from './core/storage'
@@ -47,6 +48,7 @@ const groups = [
       ['/asignaturas', 'Asignaturas', BookOpen],
       ['/laboratorios', 'Laboratorio virtual', FlaskConical],
       ['/tablero/directo', 'Tablero eléctrico', CircuitBoard],
+      ['/planos', 'Planos CADe SIMU', PanelTop],
       ['/software', 'Biblioteca de software', Layers],
     ],
   },
@@ -78,6 +80,7 @@ const parent: Record<string, string> = {
   informe: 'trabajos',
   prueba: 'evaluaciones',
   modelo: 'tablero',
+  plano: 'planos',
 }
 function Route({ parts: p }: { parts: string[] }) {
   const [a, b, c] = p
@@ -98,6 +101,10 @@ function Route({ parts: p }: { parts: string[] }) {
       return <LabDetail id={b} />
     case 'tablero':
       return <Board practice={b || 'directo'} slot={c || b || 'directo'} />
+    case 'planos':
+      return <PlanCatalog />
+    case 'plano':
+      return <PlanPage id={b} slot={c} />
     case 'dibujo':
       return <CadEditor />
     case 'software':
@@ -285,7 +292,7 @@ export function App() {
           id="main"
           ref={main}
           tabIndex={-1}
-          className={p[0] === 'informe' || p[0] === 'dibujo' ? 'print-mode' : ''}
+          className={['informe','dibujo','plano'].includes(p[0]) ? 'print-mode' : ''}
         >
           {failure && (
             <p role="alert" className="notice">

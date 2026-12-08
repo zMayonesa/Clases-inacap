@@ -112,6 +112,7 @@ export function Dashboard() {
       <div className="quick-grid">
         {[
           ['board', 'Tablero eléctrico', 'Construir y probar un circuito', '#/tablero/directo'],
+          ['cade', 'Planos para CADe SIMU', 'Leer mando, fuerza y secuencias', '#/planos'],
           ['matematicas', 'GeoGebra', 'Explorar funciones y matrices', '#/lab/geo-2'],
           ['autocad', 'Editor de diagramas', 'Dibujar y exportar un plano', '#/dibujo'],
         ].map(([icon, title, detail, href]) => (

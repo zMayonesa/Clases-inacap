@@ -1,0 +1,64 @@
+.plan-filter,.plan-zoom,.plan-context,.plan-key,.trial-controls,.trial-readings { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap }
+.plan-filter {margin:0 0 1rem}
+.plan-filter button,.plan-zoom button {min-height:44px}
+.plan-filter button[aria-pressed=true],.plan-zoom button[aria-pressed=true],.plan-table button[aria-pressed=true] {background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.plan-index {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:.8rem}
+.plan-entry.panel {margin:0;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;text-decoration:none;color:var(--text);padding:1rem}
+.plan-entry:hover {border-color:var(--accent);background:var(--raised)}
+.plate-signature {display:grid;place-items:center;align-content:center;gap:.35rem;background:var(--accent-bg);color:var(--accent);min-width:3.7rem;height:3.7rem;border-radius:8px}
+.plate-signature span,.plan-context>span {font:500 .75rem/1.3 'IBM Plex Mono',monospace}
+.plan-entry h2 {font-size:1.08rem;line-height:1.22;margin:.12rem 0 .28rem}
+.plan-entry small,.plan-entry div>span:not(.plate-signature span),.plan-source,.plan-caption {font-size:.89rem;color:var(--muted)}
+.plan-entry>svg {color:var(--accent)}
+.plan-source {margin:1.3rem 0}
+.plan-context {margin:-.1rem 0 1rem;column-gap:1.3rem}
+.plan-context a {display:inline-flex;align-items:center;gap:.3rem}
+.plan-context>span {color:var(--muted)}
+.plan-viewer.panel {padding:0;overflow:hidden}
+.plan-toolbar {display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.65rem .9rem;background:var(--raised);border-bottom:1px solid var(--line)}
+.plan-toolbar .plan-filter {margin:0;flex:1}
+.plan-zoom {flex-wrap:nowrap}
+.plan-zoom button {min-width:44px;padding:0}
+.plan-scroll {background:#e2e8e3;max-height:68svh;overflow:auto;overscroll-behavior:contain;scrollbar-color:#688478 #e4eae4}
+.plan-scroll svg,.plan-print svg {display:block;width:100%;height:auto}
+.plan-key {column-gap:1rem;padding:.8rem 1.1rem 0;color:var(--text);font-size:.88rem}
+.plan-key span {display:inline-flex;align-items:center;gap:.35em}
+.plan-key i {width:20px;height:0;border-top:2px solid #91a4b4}
+.plan-key .wire-powered {border-top:3px solid #e78964}
+.plan-caption {padding:0 1.1rem;margin:.4rem 0 .85rem}
+.plan-reader {display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,1.3fr);gap:.8rem 1.3rem;padding:.9rem 1.1rem;background:var(--raised);border-block:1px solid var(--line)}
+.plan-reader p {margin:.22rem 0;color:var(--muted);font-size:.93rem}
+.plan-reader label,.trial-controls label {min-width:0}
+.plan-export {margin:1rem 0 0}
+.plan-viewer>.plan-export {margin:0;padding:.85rem 1.1rem}
+.trial-controls {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;max-width:620px}
+.trial-controls button {min-width:44px;height:44px;padding:.4rem}
+.trial-readings {align-items:stretch;margin:1rem 0;gap:.5rem}
+.trial-readings span {border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;min-width:80px}
+.trial-readings small,.trial-readings b {display:block}
+.trial-readings small {color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:.75rem}
+.plan-table {max-width:100%}
+.plan-table button {white-space:nowrap}
+.plan-table td,.plan-table th {font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-table .on-sample {background:var(--accent-bg)}
+.plan-trial [role=status]:empty {display:none}
+.conveyor-lab>svg {width:100%;max-width:720px;height:auto;display:block;background:var(--raised);border-radius:8px}
+.conveyor-lab .inline {margin-block:.8rem}
+.plan-print {display:none}
+@media (max-width:650px) {
+ .plan-reader {grid-template-columns:1fr}
+ .plan-toolbar {align-items:flex-start;padding:.55rem}
+ .plan-viewer>.plan-export,.plan-key,.plan-caption,.plan-reader {padding-inline:.75rem}
+ .plan-context {font-size:.93rem}
+ .plan-key {column-gap:.85rem}
+}
+@media print {
+ @page plan-tall {size:A4 portrait;margin:8mm}
+ @page plan-wide {size:A4 landscape;margin:8mm}
+ .plan-print {display:block!important}
+ .plan-print figure {margin:0;break-inside:avoid;break-after:page;display:flex;align-items:center;justify-content:center}
+ .plan-print figure:last-child {break-after:auto}
+ .plan-print figure.tall {page:plan-tall;height:276mm}
+ .plan-print figure.wide {page:plan-wide;height:190mm}
+ .plan-print figure svg {width:100%;height:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

@@ -64,6 +64,7 @@ export function Station() {
   return (
     <section className="panel">
       <h2>Ensayo integrado de la estación</h2>
+      <a href="#/plano/bombeo">Ver el plano de la estación para CADe SIMU →</a>
       <p>
         Habilita el mando y avanza el reloj. El nivel gobierna el contactor entre 30 y 70 L. El
         caudal de entrada varía con la velocidad del eje, hasta 5 L/s a 1440 rpm. El transmisor y la

@@ -23,7 +23,7 @@ test('Catálogo enlazado con lecciones, laboratorios y rúbricas', () => {
   assert.equal(courses.length, 6)
   assert.equal(extras.length, 2)
   assert.equal(allCourses.flatMap((c) => c.lessons).length, 44)
-  assert.equal(labs.length, 47)
+  assert.equal(labs.length, 48)
   assert.equal(new Set(labs.map((l) => l.id)).size, labs.length)
   for (const l of labs) {
     assert.ok(allCourses.find((c) => c.id === l.course)?.lessons[l.lesson])

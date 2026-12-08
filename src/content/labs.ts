@@ -54,7 +54,7 @@ const build = (
     'Comparación con el resultado esperado y explicación de una diferencia o límite.',
   ],
 })
-const boardLessons = [1, 1, 2, 2, 3, 3, 4, 4, 1, 2, 1, 5, 5]
+const boardLessons = [1, 1, 2, 2, 3, 3, 4, 4, 1, 2, 1, 5, 5, 2]
 const electrical = practices.map(([id, title, objective, construction, expected], i) =>
   build(
     id,

@@ -5,13 +5,15 @@ import type { Part } from '../board/components'
 
 export function stationCircuit() {
   const circuit = template('directo')
-  circuit.parts.find((p) => p.id === 'hold')!.link = 'ka'
+  const hold = circuit.parts.find((p) => p.id === 'hold')!
+  hold.link = 'ka'
+  hold.tag = 'KA1 retención'
   for (const wire of circuit.wires) {
     if (wire.a === 'km.A2') wire.a = 'ka.A2'
     if (wire.b === 'km.A1') wire.b = 'ka.A1'
   }
   const parts: Part[] = [
-    { id: 'ka', kind: 'relay', tag: 'KA1 permiso', x: 805, y: 180, value: 24 },
+    { id: 'ka', kind: 'relay', tag: 'KA1', x: 805, y: 180, value: 24 },
     { id: 'ready', kind: 'auxNO', tag: 'KA1 NA', x: 425, y: 325, link: 'ka' },
     { id: 'demand', kind: 'select', tag: 'LIC-101', x: 615, y: 325 },
   ]

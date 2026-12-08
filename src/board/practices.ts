@@ -82,7 +82,7 @@ export const practices = [
     'variador',
     'Introducción a variadores',
     'Relaciona frecuencia, pares de polos y velocidad.',
-    'Alimenta R, S y T del variador desde QF. Une U, V y W al motor. Un contacto seco de KM1 une RUN y COM.',
+    'Alimenta R, S y T del variador desde QF. Lleva U, V y W por FR hasta el motor del modelo. Un auxiliar seco de KM1 une RUN y COM.',
     'Ajusta 25 Hz y dos pares de polos. Contrasta 750 rpm síncronas con 720 rpm estimadas bajo carga.',
   ],
   [
@@ -91,6 +91,13 @@ export const practices = [
     'Localiza una fase ausente aun con mando correcto.',
     'Sigue cada fase desde QF hasta M1. En la plantilla de avería falta la conexión entre FR.6 y M1.W. Repárala y prueba también el paro.',
     'Justifica qué observación excluye una falla de bobina. Verifica tres fases distintas en los bornes del motor.',
+  ],
+  [
+    'cinta',
+    'Cinta de una celda robotizada',
+    'Entregar una pieza en la posición de recogida y exigir una nueva orden para mover la siguiente.',
+    'Después de FR 95–96 intercala el final de carrera SQ1 por 11–12, antes del paralelo S1 / KM1. Conecta el motor al circuito de fuerza de arranque directo.',
+    'Arranca la cinta con la pieza en la entrada. Al llegar a SQ1 se abre el mando y cae KM1. Retirar la pieza libera SQ1. La siguiente pieza espera una nueva marcha.',
   ],
 ] as const
 export type PracticeId = (typeof practices)[number][0]
@@ -127,6 +134,11 @@ export function template(key: string): Circuit {
     add('fr', 'thermal', 'FR', 3, 3)
     chain('stop.12', 'em.11', 'em.12', 'fr.95')
     common = 'fr.96'
+  }
+  if (key === 'cinta') {
+    add('sq', 'limit', 'SQ1', 2, 1)
+    wire(common, 'sq.11')
+    common = 'sq.12'
   }
   wire('km.A2', 'ps.0')
   if (rev) {
@@ -323,6 +335,19 @@ export function benchTest(c: Circuit, key: string) {
       'Consigna de 25 Hz y 720 rpm previstos',
       motor()?.frequency === 25 && Math.abs(motor()?.target || 0) === 720,
     )
+  if (key === 'cinta') {
+    set('sq', true)
+    tick()
+    check('SQ1 detiene la cinta al llegar la pieza', !!ref.sq && !coil('km') && !motor()?.target)
+    set('sq', false)
+    tick()
+    check('La recogida conserva el reposo', !coil('km') && !motor()?.target)
+    set('start', true)
+    tick()
+    set('start', false)
+    tick()
+    check('Una nueva marcha habilita el siguiente ciclo', coil('km') && !!motor()?.target)
+  }
   if (key === 'pulso') {
     set('start', true)
     tick()

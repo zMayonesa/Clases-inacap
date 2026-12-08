@@ -19,7 +19,11 @@ Academia independiente de estudio personal para primer año, segundo semestre 20
 | --- | --- |
 | Seis asignaturas oficiales del segundo semestre | 3 unidades con 2 clases cada una por asignatura, 18 evaluaciones de unidad en total y 6 exámenes finales con casos nuevos |
 | Complementos | 4 clases de AutoCAD y 4 de CADe SIMU, con 8 laboratorios prácticos asociados |
-| Laboratorio | 47 prácticas. Incluyen 13 de tablero, 6 de matemáticas, 8 de dibujo y CADe y 20 de electrónica, instrumentación, redes y gestión |
+| Laboratorio | 48 prácticas. Incluyen 14 de tablero, 6 de matemáticas, 8 de dibujo y CADe y 20 de electrónica, instrumentación, redes y gestión |
+
+En [Planos para CADe SIMU](https://zmayonesa.github.io/Clases-inacap/#/planos) hay 15 maniobras y 26 hojas de referencia. Cuatro ejercicios se centran en mando. Los demás tienen mando y fuerza, incluida la estación del proyecto integrador. Puedes inspeccionar bornes, recorrer el ensayo, añadir una medición al informe y descargar las hojas SVG, el PDF mediante impresión y la secuencia CSV. «Ver plano de mi tablero» incluye los cambios de cableado de tu proyecto. Los nodos N01, N02 y siguientes identifican conexiones de un proyecto personalizado entre sus hojas.
+
+La práctica de cinta acopla la posición de una pieza al motor y al final de carrera SQ1. Permite ensayar la pérdida de detección, el paro y la recogida. Las hojas sirven para reproducir la maniobra en el escritorio de CADe SIMU. El archivo nativo se guarda allí.
 | Proyecto integrador | 6 entregas. Desde el encargo de bombeo hasta la documentación de la prueba final |
 | Biblioteca | Fichas, compatibilidad, enlaces, licencias y ejercicios para 12 herramientas o familias de software |
 

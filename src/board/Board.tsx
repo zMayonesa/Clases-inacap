@@ -156,6 +156,8 @@ export function Board({
         <button onClick={() => copy(template(kind), lesson[1] + ' · copia')}>
           Abrir plantilla nueva
         </button>
+        <a className="btn secondary" href={'#/plano/'+kind+'/'+slot}>Ver plano de mi tablero</a>
+        <a href={'#/plano/'+kind}>Referencia para CADe SIMU</a>
       </div>
       <div className="panel board-panel">
         <div className="board-bar">

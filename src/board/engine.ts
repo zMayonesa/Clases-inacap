@@ -36,7 +36,7 @@ export function initial(): Simulation {
     issues: [],
   }
 }
-class Nodes {
+export class Nodes {
   parents = new Map<string, string>()
   root(k: string): string {
     let r = k

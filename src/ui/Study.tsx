@@ -72,6 +72,7 @@ export function CoursePage({ id }: { id: string }) {
         <LinkBtn href={'#/trabajo/guia-' + id} sub>
           Mis guías docentes
         </LinkBtn>
+        {(id==='cade' || id==='maquinas') && <LinkBtn href="#/planos" sub>Planos para CADe SIMU</LinkBtn>}
       </div>
       {c.units.map((u, j) => (
         <section className="panel unit" key={u}>
@@ -149,6 +150,7 @@ export function LessonPage({ id, n }: { id: string; n: number }) {
       />
       <div className="lesson-layout">
         <article className="panel prose">
+          {(id==='maquinas'||id==='cade') && <a href={'#/plano/'+(id==='cade'?['pulso','directo','inversion','estrella'][n]:['pulso','retencion','directo','inversion','estrella','variador'][n])}>Consultar el plano para CADe SIMU de esta clase →</a>}
           <div className="chips">
             <span>
               Clase {n + 1} de {c.lessons.length}
@@ -342,6 +344,7 @@ export function LabDetail({ id }: { id: string }) {
       </section>
       {isBoard && ref ? (
         <>
+          <LinkBtn href={'#/plano/'+bp} sub>Ver plano de la práctica para CADe SIMU</LinkBtn>
           <details className="panel">
             <summary>Diagrama de referencia y lista completa de conexiones</summary>
             <Schematic c={ref} mini />
